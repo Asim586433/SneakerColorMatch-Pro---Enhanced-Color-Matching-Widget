@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SneakerColorMatch Pro | Enhanced Color Matching Widget</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3a0ca3;
+            --secondary-color: #4361ee;
+            --accent-color: #f72585;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4cc9f0;
+            --warning-color: #f8961e;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255,255,255,0.15);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #e11574;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        .btn-admin {
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        .btn-admin:hover {
+            background-color: #e0861b;
+        }
+
+        /* Main Content Styles */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background-color: white;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            margin-bottom: 3rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: #555;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            font-size: 2.2rem;
+        }
+
+        /* Widget Container */
+        .widget-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 3rem;
+        }
+
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .widget-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .algorithm-selector {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .algorithm-btn {
+            padding: 8px 16px;
+            background-color: #e9ecef;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .algorithm-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Matching Interface */
+        .matching-interface {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 900px) {
+            .matching-interface {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sneaker-selector, .t-shirt-display {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+        }
+
+        .sneaker-search {
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-box:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .sneaker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .sneaker-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .sneaker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .sneaker-card.selected {
+            border-color: var(--accent-color);
+        }
+
+        .sneaker-image {
+            width: 100%;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .sneaker-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .sneaker-colors {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .color-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+        }
+
+        /* T-shirt Display */
+        .t-shirt-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .t-shirt-image {
+            width: 250px;
+            height: 250px;
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .t-shirt-base {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .t-shirt-color-area {
+            position: absolute;
+            top: 20%;
+            left: 25%;
+            width: 50%;
+            height: 35%;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .color-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .color-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .color-option.selected {
+            border-color: var(--dark-color);
+            transform: scale(1.1);
+        }
+
+        /* Matching Results */
+        .matching-results {
+            background-color: #f0f7ff;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .results-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .match-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .match-score {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .algorithm-info {
+            font-style: italic;
+            color: #666;
+        }
+
+        .match-colors {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .color-comparison {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .color-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+        }
+
+        .color-name {
+            font-weight: 600;
+            min-width: 120px;
+        }
+
+        .match-arrow {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Database Section */
+        .database-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 3rem;
+        }
+
+        .database-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .sneaker-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            background-color: white;
+            font-weight: 600;
+        }
+
+        .sneaker-database {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .database-sneaker-card {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .database-sneaker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .db-sneaker-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .db-sneaker-info {
+            padding: 1.5rem;
+        }
+
+        .db-sneaker-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .db-sneaker-details {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Admin Dashboard */
+        .admin-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 3rem;
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .upload-form {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-control {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .color-inputs {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .color-input {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-preview {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+        }
+
+        .upload-area {
+            border: 3px dashed #ddd;
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 1.5rem;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(58, 12, 163, 0.05);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--success-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .matching-interface {
+                gap: 1.5rem;
+            }
+            
+            .widget-container, .database-section, .admin-section {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Color Theory Info */
+        .color-theory-info {
+            background-color: #f0f7ff;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-left: 5px solid var(--success-color);
+        }
+
+        .theory-title {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background-color: var(--success-color);
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background-color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <span>SneakerColorMatch Pro</span>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#widget" class="active">Color Matcher</a></li>
+                    <li><a href="#database">Sneaker Database</a></li>
+                    <li><a href="#admin">Admin Dashboard</a></li>
+                    <li><a href="#about">How It Works</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-admin" id="adminToggle">
+                    <i class="fas fa-cog"></i> Admin Panel
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-user"></i> Sign In
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Enhanced Sneaker to T-Shirt Color Matching</h1>
+            <p>Advanced color matching technology using Levenshtein distance algorithms and color theory to find the perfect t-shirt color for your sneakers.</p>
+            <button class="btn btn-primary" id="startMatching">
+                <i class="fas fa-play-circle"></i> Start Matching Now
+            </button>
+        </section>
+
+        <!-- Color Matching Widget -->
+        <section id="widget" class="widget-container">
+            <div class="widget-header">
+                <h2 class="widget-title">Color Matching Widget</h2>
+                <div class="algorithm-selector">
+                    <span>Matching Algorithm:</span>
+                    <button class="algorithm-btn active" data-algorithm="levenshtein">Levenshtein Matching</button>
+                    <button class="algorithm-btn" data-algorithm="exact">Exact String Matching</button>
+                    <button class="algorithm-btn" data-algorithm="hybrid">Hybrid Matching</button>
+                </div>
+            </div>
+
+            <div class="matching-interface">
+                <!-- Sneaker Selector -->
+                <div class="sneaker-selector">
+                    <h3>Select Your Sneaker</h3>
+                    <div class="sneaker-search">
+                        <input type="text" class="search-box" id="sneakerSearch" placeholder="Search sneakers...">
+                    </div>
+                    <div class="sneaker-grid" id="sneakerGrid">
+                        <!-- Sneaker cards will be dynamically generated -->
+                    </div>
+                </div>
+
+                <!-- T-Shirt Display -->
+                <div class="t-shirt-display">
+                    <h3>Matching T-Shirt Colors</h3>
+                    <div class="t-shirt-visual">
+                        <div class="t-shirt-image">
+                            <img src="https://cdn-icons-png.flaticon.com/512/1577/1577320.png" alt="T-Shirt" class="t-shirt-base">
+                            <div class="t-shirt-color-area" id="tshirtColorArea"></div>
+                        </div>
+                        <div class="color-palette" id="colorPalette">
+                            <!-- Color options will be dynamically generated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matching Results -->
+            <div class="matching-results" id="matchingResults">
+                <h3 class="results-title">Matching Results</h3>
+                <div class="match-info">
+                    <div class="match-score" id="matchScore">0% Match</div>
+                    <div class="algorithm-info" id="algorithmInfo">Using Levenshtein distance algorithm for color matching</div>
+                </div>
+                
+                <div class="match-colors">
+                    <div class="color-comparison">
+                        <div class="color-box" id="sneakerColorBox"></div>
+                        <div class="color-name" id="sneakerColorName">Sneaker Color</div>
+                    </div>
+                    
+                    <div class="match-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    
+                    <div class="color-comparison">
+                        <div class="color-box" id="shirtColorBox"></div>
+                        <div class="color-name" id="shirtColorName">T-Shirt Color</div>
+                    </div>
+                </div>
+
+                <!-- Color Theory Information -->
+                <div class="color-theory-info">
+                    <h4 class="theory-title"><i class="fas fa-lightbulb"></i> Color Theory Insight</h4>
+                    <p id="colorTheoryText">The selected colors create a complementary color scheme, which provides high contrast and visual interest. This combination is often used to draw attention and create vibrant designs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sneaker Database -->
+        <section id="database" class="database-section">
+            <h2 class="section-title">Sneaker Database</h2>
+            
+            <div class="database-controls">
+                <div class="sneaker-filters">
+                    <select class="filter-select" id="brandFilter">
+                        <option value="all">All Brands</option>
+                        <option value="nike">Nike</option>
+                        <option value="adidas">Adidas</option>
+                        <option value="jordan">Jordan</option>
+                        <option value="puma">Puma</option>
+                        <option value="new balance">New Balance</option>
+                    </select>
+                    
+                    <select class="filter-select" id="colorFilter">
+                        <option value="all">All Colors</option>
+                        <option value="red">Red</option>
+                        <option value="blue">Blue</option>
+                        <option value="green">Green</option>
+                        <option value="black">Black</option>
+                        <option value="white">White</option>
+                    </select>
+                    
+                    <select class="filter-select" id="sortBy">
+                        <option value="newest">Newest First</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="name">Name A-Z</option>
+                    </select>
+                </div>
+                
+                <div class="database-stats">
+                    <span id="sneakerCount">Loading...</span> sneakers in database
+                </div>
+            </div>
+            
+            <div class="sneaker-database" id="sneakerDatabase">
+                <!-- Database sneaker cards will be dynamically generated -->
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin" class="admin-section">
+            <div class="admin-header">
+                <h2 class="section-title">Admin Dashboard</h2>
+                <button class="btn btn-primary" id="refreshSneakers">
+                    <i class="fas fa-sync-alt"></i> Refresh Sneaker List
+                </button>
+            </div>
+            
+            <div class="upload-form">
+                <h3>Upload New Sneaker</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sneakerName">Sneaker Name *</label>
+                        <input type="text" id="sneakerName" class="form-control" placeholder="e.g., Nike Air Jordan 1 Retro High">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sneakerBrand">Brand *</label>
+                        <select id="sneakerBrand" class="form-control">
+                            <option value="">Select Brand</option>
+                            <option value="nike">Nike</option>
+                            <option value="adidas">Adidas</option>
+                            <option value="jordan">Jordan</option>
+                            <option value="puma">Puma</option>
+                            <option value="new balance">New Balance</option>
+                            <option value="converse">Converse</option>
+                            <option value="vans">Vans</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sneakerModel">Model/Series</label>
+                        <input type="text" id="sneakerModel" class="form-control" placeholder="e.g., Air Jordan 1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="releaseYear">Release Year</label>
+                        <input type="number" id="releaseYear" class="form-control" min="1900" max="2025" placeholder="2023">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Primary Colors *</label>
+                        <div class="color-inputs" id="colorInputs">
+                            <div class="color-input">
+                                <input type="color" class="color-picker" value="#3a0ca3">
+                                <div class="color-preview" style="background-color: #3a0ca3;"></div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="addColor" style="margin-top: 10px;">
+                            <i class="fas fa-plus"></i> Add Another Color
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="colorNames">Color Names (comma separated) *</label>
+                        <input type="text" id="colorNames" class="form-control" placeholder="e.g., University Blue, Black, White">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sneakerDescription">Description</label>
+                    <textarea id="sneakerDescription" class="form-control" rows="3" placeholder="Describe the sneaker..."></textarea>
+                </div>
+                
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Drag & Drop Sneaker Image Here</h3>
+                    <p>or click to browse (max 5MB, PNG/JPG)</p>
+                    <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="imageUrl">Or Enter Image URL</label>
+                    <input type="text" id="imageUrl" class="form-control" placeholder="https://example.com/sneaker-image.jpg">
+                </div>
+                
+                <div class="form-row">
+                    <button class="btn btn-primary" id="uploadSneaker">
+                        <i class="fas fa-upload"></i> Upload Sneaker to Database
+                    </button>
+                    <button class="btn btn-secondary" id="resetForm">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                </div>
+            </div>
+            
+            <div class="uploaded-sneakers">
+                <h3>Recently Added Sneakers</h3>
+                <div class="sneaker-database" id="adminSneakerList">
+                    <!-- Admin sneaker list will be dynamically generated -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SneakerColorMatch Pro</h3>
+                    <p>Advanced color matching technology powered by Levenshtein distance algorithms and color theory principles to help you find the perfect t-shirt color for any sneaker.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#widget">Color Matching Widget</a></li>
+                        <li><a href="#database">Sneaker Database</a></li>
+                        <li><a href="#admin">Admin Dashboard</a></li>
+                        <li><a href="#about">How It Works</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> support@sneakercolormatch.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Style Street, Fashion City</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 SneakerColorMatch Pro. All rights reserved. | Enhanced color matching technology using Levenshtein distance algorithms.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Operation completed successfully!</span>
+    </div>
+
+    <script>
+        // Sample sneaker database
+        let sneakers = [
+            {
+                id: 1,
+                name: "Nike Air Jordan 1 Retro High",
+                brand: "jordan",
+                model: "Air Jordan 1",
+                colors: ["#8B0000", "#000000", "#FFFFFF"],
+                colorNames: ["University Red", "Black", "White"],
+                image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                releaseYear: 2023,
+                description: "Classic high-top basketball sneaker with red, black and white colorway.",
+                popularity: 95
+            },
+            {
+                id: 2,
+                name: "Adidas Yeezy Boost 350 V2",
+                brand: "adidas",
+                model: "Yeezy Boost 350",
+                colors: ["#2F4F4F", "#D3D3D3"],
+                colorNames: ["Zebra", "Gray"],
+                image: "https://images.unsplash.com/photo-1543508282-6319a3e2621f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                releaseYear: 2022,
+                description: "Popular Yeezy model with zebra stripe pattern and boost technology.",
+                popularity: 92
+            },
+            {
+                id: 3,
+                name: "Nike Air Force 1 Low",
+                brand: "nike",
+                model: "Air Force 1",
+                colors: ["#FFFFFF", "#000000"],
+                colorNames: ["White", "Black"],
+                image: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                releaseYear: 2023,
+                description: "Classic all-white low-top sneaker with black accents.",
+                popularity: 88
+            },
+            {
+                id: 4,
+                name: "New Balance 990v6",
+                brand: "new balance",
+                model: "990 Series",
+                colors: ["#808080", "#FFFFFF"],
+                colorNames: ["Gray", "White"],
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                releaseYear: 2023,
+                description: "Premium running shoe with advanced cushioning technology.",
+                popularity: 85
+            },
+            {
+                id: 5,
+                name: "Puma Suede Classic",
+                brand: "puma",
+                model: "Suede",
+                colors: ["#00008B", "#FFFFFF"],
+                colorNames: ["Navy Blue", "White"],
+                image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                releaseYear: 2022,
+                description: "Classic Puma suede sneaker in navy blue colorway.",
+                popularity: 80
+            },
+            {
+                id: 6,
+                name: "Converse Chuck Taylor All Star",
+                brand: "converse",
+                model: "Chuck Taylor",
+                colors: ["#000000", "#FFFFFF"],
+                colorNames: ["Black", "White"],
+                image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                releaseYear: 2023,
+                description: "Iconic canvas sneaker available in various colors.",
+                popularity: 90
+            },
+            {
+                id: 7,
+                name: "Nike Dunk Low Retro",
+                brand: "nike",
+                model: "Dunk",
+                colors: ["#228B22", "#FFFFFF"],
+                colorNames: ["Green", "White"],
+                image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D3D&auto=format&fit=crop&w=600&q=80",
+                releaseYear: 2023,
+                description: "Retro basketball sneaker in green and white colorway.",
+                popularity: 87
+            },
+            {
+                id: 8,
+                name: "Adidas Ultraboost 22",
+                brand: "adidas",
+                model: "Ultraboost",
+                colors: ["#FF0000", "#000000", "#FFFFFF"],
+                colorNames: ["Red", "Black", "White"],
+                image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                releaseYear: 2022,
+                description: "High-performance running shoe with Boost technology.",
+                popularity: 83
+            }
+        ];
+
+        // Available t-shirt colors with names
+        const tShirtColors = [
+            { name: "Classic White", hex: "#FFFFFF" },
+            { name: "Jet Black", hex: "#000000" },
+            { name: "Navy Blue", hex: "#000080" },
+            { name: "Crimson Red", hex: "#DC143C" },
+            { name: "Forest Green", hex: "#228B22" },
+            { name: "Royal Blue", hex: "#4169E1" },
+            { name: "Sunset Orange", hex: "#FF4500" },
+            { name: "Charcoal Gray", hex: "#36454F" },
+            { name: "Soft Pink", hex: "#FFB6C1" },
+            { name: "Lavender", hex: "#E6E6FA" },
+            { name: "Mustard Yellow", hex: "#FFDB58" },
+            { name: "Teal", hex: "#008080" }
+        ];
+
+        // Color theory explanations for different matches
+        const colorTheoryExplanations = {
+            complementary: "Complementary colors are opposite each other on the color wheel. This creates high contrast and vibrant look when placed together, perfect for making a bold fashion statement.",
+            analogous: "Analogous colors are next to each other on the color wheel. They match well and create serene and comfortable designs, ideal for a cohesive and harmonious outfit.",
+            triadic: "Triadic colors are evenly spaced around the color wheel. This scheme offers strong visual contrast while retaining harmony, creating a vibrant and dynamic look.",
+            monochromatic: "Monochromatic colors are all the tints, tones, and shades of a single color. This creates a cohesive and elegant look that's easy on the eyes.",
+            neutral: "Neutral colors work well with almost any color scheme. They provide balance and allow other colors to stand out, creating a versatile and timeless look."
+        };
+
+        // App State
+        let selectedSneaker = null;
+        let selectedTShirtColor = tShirtColors[0];
+        let currentAlgorithm = "levenshtein";
+        let adminMode = false;
+
+        // DOM Elements
+        const sneakerGrid = document.getElementById('sneakerGrid');
+        const colorPalette = document.getElementById('colorPalette');
+        const sneakerSearch = document.getElementById('sneakerSearch');
+        const sneakerDatabase = document.getElementById('sneakerDatabase');
+        const adminSection = document.getElementById('admin');
+        const adminToggle = document.getElementById('adminToggle');
+        const algorithmButtons = document.querySelectorAll('.algorithm-btn');
+        const tshirtColorArea = document.getElementById('tshirtColorArea');
+        const matchScore = document.getElementById('matchScore');
+        const algorithmInfo = document.getElementById('algorithmInfo');
+        const sneakerColorBox = document.getElementById('sneakerColorBox');
+        const shirtColorBox = document.getElementById('shirtColorBox');
+        const sneakerColorName = document.getElementById('sneakerColorName');
+        const shirtColorName = document.getElementById('shirtColorName');
+        const colorTheoryText = document.getElementById('colorTheoryText');
+        const sneakerCount = document.getElementById('sneakerCount');
+        const brandFilter = document.getElementById('brandFilter');
+        const colorFilter = document.getElementById('colorFilter');
+        const sortBy = document.getElementById('sortBy');
+        const adminSneakerList = document.getElementById('adminSneakerList');
+        const uploadSneakerBtn = document.getElementById('uploadSneaker');
+        const refreshSneakersBtn = document.getElementById('refreshSneakers');
+        const addColorBtn = document.getElementById('addColor');
+        const uploadArea = document.getElementById('uploadArea');
+        const imageUpload = document.getElementById('imageUpload');
+        const resetFormBtn = document.getElementById('resetForm');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        const startMatchingBtn = document.getElementById('startMatching');
+
+        // Initialize the app
+        function init() {
+            renderSneakerGrid();
+            renderColorPalette();
+            renderSneakerDatabase();
+            renderAdminSneakerList();
+            setupEventListeners();
+            
+            // Select first sneaker by default
+            if (sneakers.length > 0) {
+                selectSneaker(sneakers[0]);
+            }
+            
+            updateSneakerCount();
+            showNotification('SneakerColorMatch Pro loaded successfully!', 'success');
+        }
+
+        // Render sneaker grid for widget
+        function renderSneakerGrid() {
+            sneakerGrid.innerHTML = '';
+            
+            sneakers.forEach(sneaker => {
+                const sneakerCard = document.createElement('div');
+                sneakerCard.className = 'sneaker-card';
+                if (selectedSneaker && sneaker.id === selectedSneaker.id) {
+                    sneakerCard.classList.add('selected');
+                }
+                
+                sneakerCard.innerHTML = `
+                    <img src="${sneaker.image}" alt="${sneaker.name}" class="sneaker-image">
+                    <div class="sneaker-name">${sneaker.name.split(' ').slice(0, 3).join(' ')}...</div>
+                    <div class="sneaker-colors">
+                        ${sneaker.colors.map(color => `<div class="color-dot" style="background-color: ${color};"></div>`).join('')}
+                    </div>
+                `;
+                
+                sneakerCard.addEventListener('click', () => selectSneaker(sneaker));
+                sneakerGrid.appendChild(sneakerCard);
+            });
+        }
+
+        // Render color palette
+        function renderColorPalette() {
+            colorPalette.innerHTML = '';
+            
+            tShirtColors.forEach(color => {
+                const colorOption = document.createElement('div');
+                colorOption.className = 'color-option';
+                if (selectedTShirtColor.hex === color.hex) {
+                    colorOption.classList.add('selected');
+                }
+                
+                colorOption.style.backgroundColor = color.hex;
+                colorOption.setAttribute('data-color', color.hex);
+                colorOption.setAttribute('data-name', color.name);
+                
+                colorOption.addEventListener('click', () => selectTShirtColor(color));
+                colorPalette.appendChild(colorOption);
+            });
+        }
+
+        // Render sneaker database
+        function renderSneakerDatabase() {
+            sneakerDatabase.innerHTML = '';
+            
+            let filteredSneakers = filterSneakers();
+            
+            filteredSneakers.forEach(sneaker => {
+                const sneakerCard = document.createElement('div');
+                sneakerCard.className = 'database-sneaker-card';
+                
+                sneakerCard.innerHTML = `
+                    <img src="${sneaker.image}" alt="${sneaker.name}" class="db-sneaker-image">
+                    <div class="db-sneaker-info">
+                        <h4 class="db-sneaker-name">${sneaker.name}</h4>
+                        <div class="db-sneaker-details">
+                            <div><strong>Brand:</strong> ${sneaker.brand.charAt(0).toUpperCase() + sneaker.brand.slice(1)}</div>
+                            <div><strong>Model:</strong> ${sneaker.model}</div>
+                            <div><strong>Release Year:</strong> ${sneaker.releaseYear}</div>
+                            <div><strong>Colors:</strong> ${sneaker.colorNames.join(', ')}</div>
+                        </div>
+                        <button class="btn btn-primary use-in-widget" data-id="${sneaker.id}" style="width: 100%; margin-top: 10px;">
+                            <i class="fas fa-palette"></i> Use in Color Matcher
+                        </button>
+                    </div>
+                `;
+                
+                sneakerDatabase.appendChild(sneakerCard);
+            });
+            
+            // Add event listeners to "Use in Widget" buttons
+            document.querySelectorAll('.use-in-widget').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const sneakerId = parseInt(this.getAttribute('data-id'));
+                    const sneaker = sneakers.find(s => s.id === sneakerId);
+                    if (sneaker) {
+                        selectSneaker(sneaker);
+                        document.querySelector('#widget').scrollIntoView({ behavior: 'smooth' });
+                        showNotification(`Now matching with ${sneaker.name}`, 'success');
+                    }
+                });
+            });
+        }
+
+        // Render admin sneaker list
+        function renderAdminSneakerList() {
+            adminSneakerList.innerHTML = '';
+            
+            // Show last 4 uploaded sneakers
+            const recentSneakers = [...sneakers].sort((a, b) => b.id - a.id).slice(0, 4);
+            
+            recentSneakers.forEach(sneaker => {
+                const sneakerCard = document.createElement('div');
+                sneakerCard.className = 'database-sneaker-card';
+                
+                sneakerCard.innerHTML = `
+                    <img src="${sneaker.image}" alt="${sneaker.name}" class="db-sneaker-image">
+                    <div class="db-sneaker-info">
+                        <h4 class="db-sneaker-name">${sneaker.name}</h4>
+                        <div class="db-sneaker-details">
+                            <div><strong>Brand:</strong> ${sneaker.brand}</div>
+                            <div><strong>ID:</strong> ${sneaker.id}</div>
+                            <div><strong>Colors:</strong> ${sneaker.colorNames.join(', ')}</div>
+                        </div>
+                        <button class="btn btn-secondary delete-sneaker" data-id="${sneaker.id}" style="width: 100%; margin-top: 10px;">
+                            <i class="fas fa-trash"></i> Remove from Database
+                        </button>
+                    </div>
+                `;
+                
+                adminSneakerList.appendChild(sneakerCard);
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-sneaker').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const sneakerId = parseInt(this.getAttribute('data-id'));
+                    deleteSneaker(sneakerId);
+                });
+            });
+        }
+
+        // Filter sneakers based on selected filters
+        function filterSneakers() {
+            let filtered = [...sneakers];
+            
+            // Brand filter
+            if (brandFilter.value !== 'all') {
+                filtered = filtered.filter(sneaker => sneaker.brand === brandFilter.value);
+            }
+            
+            // Color filter
+            if (colorFilter.value !== 'all') {
+                filtered = filtered.filter(sneaker => 
+                    sneaker.colorNames.some(name => 
+                        name.toLowerCase().includes(colorFilter.value.toLowerCase())
+                    )
+                );
+            }
+            
+            // Sort
+            if (sortBy.value === 'newest') {
+                filtered.sort((a, b) => b.releaseYear - a.releaseYear);
+            } else if (sortBy.value === 'popular') {
+                filtered.sort((a, b) => b.popularity - a.popularity);
+            } else if (sortBy.value === 'name') {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            }
+            
+            return filtered;
+        }
+
+        // Select a sneaker
+        function selectSneaker(sneaker) {
+            selectedSneaker = sneaker;
+            renderSneakerGrid();
+            
+            // Update sneaker color display
+            const primaryColor = sneaker.colors[0];
+            sneakerColorBox.style.backgroundColor = primaryColor;
+            sneakerColorName.textContent = sneaker.colorNames[0];
+            
+            // Calculate and update match
+            calculateMatch();
+            
+            // Update T-shirt color area with current selected color
+            tshirtColorArea.style.backgroundColor = selectedTShirtColor.hex;
+        }
+
+        // Select a t-shirt color
+        function selectTShirtColor(color) {
+            selectedTShirtColor = color;
+            renderColorPalette();
+            
+            // Update t-shirt visual
+            tshirtColorArea.style.backgroundColor = color.hex;
+            shirtColorBox.style.backgroundColor = color.hex;
+            shirtColorName.textContent = color.name;
+            
+            // Calculate and update match
+            calculateMatch();
+        }
+
+        // Calculate color match based on selected algorithm
+        function calculateMatch() {
+            if (!selectedSneaker) return;
+            
+            let matchPercentage = 0;
+            let matchType = "neutral";
+            let algorithmDescription = "";
+            
+            // Get primary sneaker color
+            const sneakerColor = selectedSneaker.colors[0];
+            const sneakerColorName = selectedSneaker.colorNames[0].toLowerCase();
+            const shirtColor = selectedTShirtColor.hex;
+            const shirtColorName = selectedTShirtColor.name.toLowerCase();
+            
+            // Calculate match based on algorithm
+            switch(currentAlgorithm) {
+                case "levenshtein":
+                    matchPercentage = calculateLevenshteinMatch(sneakerColorName, shirtColorName);
+                    algorithmDescription = "Using Levenshtein distance algorithm for color name matching";
+                    break;
+                case "exact":
+                    matchPercentage = calculateExactMatch(sneakerColorName, shirtColorName);
+                    algorithmDescription = "Using exact string matching for color names";
+                    break;
+                case "hybrid":
+                    const levenshteinScore = calculateLevenshteinMatch(sneakerColorName, shirtColorName);
+                    const exactScore = calculateExactMatch(sneakerColorName, shirtColorName);
+                    const colorDistance = calculateColorDistance(sneakerColor, shirtColor);
+                    matchPercentage = Math.round((levenshteinScore * 0.4) + (exactScore * 0.3) + (colorDistance * 0.3));
+                    algorithmDescription = "Using hybrid matching (Levenshtein + Exact + Color Distance)";
+                    break;
+            }
+            
+            // Determine match type based on color theory
+            matchType = determineColorMatchType(sneakerColor, shirtColor);
+            
+            // Update UI
+            matchScore.textContent = `${matchPercentage}% Match`;
+            matchScore.style.backgroundColor = getMatchColor(matchPercentage);
+            algorithmInfo.textContent = algorithmDescription;
+            colorTheoryText.textContent = colorTheoryExplanations[matchType];
+            
+            // Add some visual feedback
+            if (matchPercentage > 80) {
+                showNotification(`Excellent match found! ${matchPercentage}% compatibility`, 'success');
+            }
+        }
+
+        // Levenshtein distance algorithm for string matching
+        function levenshteinDistance(a, b) {
+            const matrix = [];
+            
+            // Increment along the first column of each row
+            for (let i = 0; i <= b.length; i++) {
+                matrix[i] = [i];
+            }
+            
+            // Increment each column in the first row
+            for (let j = 0; j <= a.length; j++) {
+                matrix[0][j] = j;
+            }
+            
+            // Fill in the rest of the matrix
+            for (let i = 1; i <= b.length; i++) {
+                for (let j = 1; j <= a.length; j++) {
+                    if (b.charAt(i - 1) === a.charAt(j - 1)) {
+                        matrix[i][j] = matrix[i - 1][j - 1];
+                    } else {
+                        matrix[i][j] = Math.min(
+                            matrix[i - 1][j - 1] + 1, // substitution
+                            matrix[i][j - 1] + 1,     // insertion
+                            matrix[i - 1][j] + 1      // deletion
+                        );
+                    }
+                }
+            }
+            
+            return matrix[b.length][a.length];
+        }
+
+        // Calculate match percentage using Levenshtein distance
+        function calculateLevenshteinMatch(color1, color2) {
+            // Normalize color names
+            const normalizedColor1 = color1.replace(/[^a-z]/g, '');
+            const normalizedColor2 = color2.replace(/[^a-z]/g, '');
+            
+            // Calculate distance
+            const distance = levenshteinDistance(normalizedColor1, normalizedColor2);
+            const maxLength = Math.max(normalizedColor1.length, normalizedColor2.length);
+            
+            // Convert to percentage (closer to 0 distance = higher percentage)
+            const similarity = 1 - (distance / maxLength);
+            return Math.round(similarity * 100);
+        }
+
+        // Calculate match percentage using exact string matching
+        function calculateExactMatch(color1, color2) {
+            // Check for exact matches or contains matches
+            if (color1 === color2) {
+                return 100;
+            } else if (color1.includes(color2) || color2.includes(color1)) {
+                return 80;
+            } else {
+                // Check for common color groupings
+                const colorGroups = {
+                    red: ['crimson', 'scarlet', 'burgundy', 'maroon'],
+                    blue: ['navy', 'royal', 'sky', 'aqua'],
+                    green: ['forest', 'olive', 'lime', 'emerald'],
+                    black: ['charcoal', 'onyx', 'ebony'],
+                    white: ['ivory', 'cream', 'eggshell']
+                };
+                
+                for (const [group, variations] of Object.entries(colorGroups)) {
+                    if ((color1 === group || variations.includes(color1)) && 
+                        (color2 === group || variations.includes(color2))) {
+                        return 70;
+                    }
+                }
+                
+                return 30;
+            }
+        }
+
+        // Calculate color distance in RGB space
+        function calculateColorDistance(color1, color2) {
+            // Convert hex to RGB
+            const rgb1 = hexToRgb(color1);
+            const rgb2 = hexToRgb(color2);
+            
+            // Calculate Euclidean distance in RGB space
+            const distance = Math.sqrt(
+                Math.pow(rgb2.r - rgb1.r, 2) +
+                Math.pow(rgb2.g - rgb1.g, 2) +
+                Math.pow(rgb2.b - rgb1.b, 2)
+            );
+            
+            // Normalize to 0-100 (closer colors = higher percentage)
+            const maxDistance = Math.sqrt(3 * Math.pow(255, 2));
+            const similarity = 1 - (distance / maxDistance);
+            return Math.round(similarity * 100);
+        }
+
+        // Convert hex color to RGB object
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : { r: 0, g: 0, b: 0 };
+        }
+
+        // Determine color match type based on color theory
+        function determineColorMatchType(color1, color2) {
+            const rgb1 = hexToRgb(color1);
+            const rgb2 = hexToRgb(color2);
+            
+            // Simple color theory determination
+            const hue1 = rgbToHue(rgb1);
+            const hue2 = rgbToHue(rgb2);
+            
+            const hueDiff = Math.abs(hue1 - hue2);
+            
+            if (hueDiff < 30) {
+                return "monochromatic";
+            } else if (hueDiff > 150 && hueDiff < 210) {
+                return "complementary";
+            } else if (hueDiff > 110 && hueDiff < 130) {
+                return "triadic";
+            } else if (hueDiff < 60) {
+                return "analogous";
+            } else {
+                return "neutral";
+            }
+        }
+
+        // Convert RGB to hue value (simplified)
+        function rgbToHue(rgb) {
+            const r = rgb.r / 255;
+            const g = rgb.g / 255;
+            const b = rgb.b / 255;
+            
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            
+            let hue = 0;
+            if (max === min) {
+                hue = 0;
+            } else if (max === r) {
+                hue = ((g - b) / (max - min)) % 6;
+            } else if (max === g) {
+                hue = (b - r) / (max - min) + 2;
+            } else {
+                hue = (r - g) / (max - min) + 4;
+            }
+            
+            hue = hue * 60;
+            if (hue < 0) hue += 360;
+            
+            return hue;
+        }
+
+        // Get color for match percentage display
+        function getMatchColor(percentage) {
+            if (percentage >= 80) return "#4CAF50";
+            if (percentage >= 60) return "#8BC34A";
+            if (percentage >= 40) return "#FFC107";
+            if (percentage >= 20) return "#FF9800";
+            return "#F44336";
+        }
+
+        // Update sneaker count
+        function updateSneakerCount() {
+            sneakerCount.textContent = sneakers.length;
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notificationText.textContent = message;
+            notification.className = 'notification';
+            notification.classList.add(type);
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Delete sneaker from database
+        function deleteSneaker(id) {
+            if (confirm('Are you sure you want to remove this sneaker from the database?')) {
+                const index = sneakers.findIndex(s => s.id === id);
+                if (index !== -1) {
+                    const deletedSneaker = sneakers.splice(index, 1)[0];
+                    renderSneakerGrid();
+                    renderSneakerDatabase();
+                    renderAdminSneakerList();
+                    updateSneakerCount();
+                    showNotification(`Deleted ${deletedSneaker.name} from database`, 'success');
+                    
+                    // If deleted sneaker was selected, select another one
+                    if (selectedSneaker && selectedSneaker.id === id) {
+                        if (sneakers.length > 0) {
+                            selectSneaker(sneakers[0]);
+                        } else {
+                            selectedSneaker = null;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Upload new sneaker
+        function uploadNewSneaker() {
+            const name = document.getElementById('sneakerName').value.trim();
+            const brand = document.getElementById('sneakerBrand').value;
+            const model = document.getElementById('sneakerModel').value.trim();
+            const releaseYear = parseInt(document.getElementById('releaseYear').value) || new Date().getFullYear();
+            const colorNames = document.getElementById('colorNames').value.split(',').map(s => s.trim());
+            const description = document.getElementById('sneakerDescription').value.trim();
+            const imageUrl = document.getElementById('imageUrl').value.trim();
+            
+            // Validate required fields
+            if (!name || !brand || colorNames.length === 0 || !colorNames[0]) {
+                showNotification('Please fill in all required fields (Name, Brand, Color Names)', 'error');
+                return;
+            }
+            
+            // Get colors from color pickers
+            const colorPickers = document.querySelectorAll('.color-picker');
+            const colors = Array.from(colorPickers).map(picker => picker.value);
+            
+            // Create new sneaker object
+            const newSneaker = {
+                id: sneakers.length > 0 ? Math.max(...sneakers.map(s => s.id)) + 1 : 1,
+                name,
+                brand,
+                model: model || name.split(' ').slice(0, 2).join(' '),
+                colors,
+                colorNames,
+                image: imageUrl || 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
+                releaseYear,
+                description: description || `New ${brand} sneaker added to database`,
+                popularity: Math.floor(Math.random() * 20) + 70 // Random popularity between 70-90
+            };
+            
+            // Add to sneakers array
+            sneakers.push(newSneaker);
+            
+            // Update UI
+            renderSneakerGrid();
+            renderSneakerDatabase();
+            renderAdminSneakerList();
+            updateSneakerCount();
+            
+            // Reset form
+            resetUploadForm();
+            
+            // Show success message
+            showNotification(`Successfully added ${name} to sneaker database!`, 'success');
+            
+            // Auto-select the new sneaker
+            selectSneaker(newSneaker);
+        }
+
+        // Reset upload form
+        function resetUploadForm() {
+            document.getElementById('sneakerName').value = '';
+            document.getElementById('sneakerBrand').value = '';
+            document.getElementById('sneakerModel').value = '';
+            document.getElementById('releaseYear').value = new Date().getFullYear();
+            document.getElementById('colorNames').value = '';
+            document.getElementById('sneakerDescription').value = '';
+            document.getElementById('imageUrl').value = '';
+            
+            // Reset color pickers to only one with default color
+            const colorInputs = document.getElementById('colorInputs');
+            colorInputs.innerHTML = `
+                <div class="color-input">
+                    <input type="color" class="color-picker" value="#3a0ca3">
+                    <div class="color-preview" style="background-color: #3a0ca3;"></div>
+                </div>
+            `;
+            
+            // Re-attach color picker event listeners
+            attachColorPickerListeners();
+        }
+
+        // Add color picker to form
+        function addColorPicker() {
+            const colorInputs = document.getElementById('colorInputs');
+            const newColorInput = document.createElement('div');
+            newColorInput.className = 'color-input';
+            newColorInput.innerHTML = `
+                <input type="color" class="color-picker" value="#${Math.floor(Math.random()*16777215).toString(16)}">
+                <div class="color-preview"></div>
+                <button type="button" class="remove-color" style="background: none; border: none; color: #f72585; cursor: pointer; margin-left: 5px;">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            colorInputs.appendChild(newColorInput);
+            
+            // Attach event listener to new color picker
+            const colorPicker = newColorInput.querySelector('.color-picker');
+            const colorPreview = newColorInput.querySelector('.color-preview');
+            
+            colorPicker.addEventListener('input', function() {
+                colorPreview.style.backgroundColor = this.value;
+            });
+            
+            // Set initial color preview
+            colorPreview.style.backgroundColor = colorPicker.value;
+            
+            // Attach event listener to remove button
+            const removeBtn = newColorInput.querySelector('.remove-color');
+            removeBtn.addEventListener('click', function() {
+                if (colorInputs.children.length > 1) {
+                    colorInputs.removeChild(newColorInput);
+                } else {
+                    showNotification('You need at least one color for the sneaker', 'error');
+                }
+            });
+        }
+
+        // Attach event listeners to color pickers
+        function attachColorPickerListeners() {
+            document.querySelectorAll('.color-picker').forEach(picker => {
+                const colorPreview = picker.parentElement.querySelector('.color-preview');
+                
+                picker.addEventListener('input', function() {
+                    colorPreview.style.backgroundColor = this.value;
+                });
+                
+                // Set initial color preview
+                colorPreview.style.backgroundColor = picker.value;
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Algorithm selection
+            algorithmButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    algorithmButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentAlgorithm = this.getAttribute('data-algorithm');
+                    calculateMatch();
+                });
+            });
+            
+            // Sneaker search
+            sneakerSearch.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const sneakerCards = document.querySelectorAll('.sneaker-card');
+                
+                sneakerCards.forEach(card => {
+                    const sneakerName = card.querySelector('.sneaker-name').textContent.toLowerCase();
+                    if (sneakerName.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Admin toggle
+            adminToggle.addEventListener('click', function() {
+                adminMode = !adminMode;
+                if (adminMode) {
+                    adminSection.classList.add('active');
+                    this.innerHTML = '<i class="fas fa-times"></i> Close Admin Panel';
+                    this.classList.add('btn-admin');
+                    document.querySelector('#admin').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    adminSection.classList.remove('active');
+                    this.innerHTML = '<i class="fas fa-cog"></i> Admin Panel';
+                }
+            });
+            
+            // Database filters
+            brandFilter.addEventListener('change', renderSneakerDatabase);
+            colorFilter.addEventListener('change', renderSneakerDatabase);
+            sortBy.addEventListener('change', renderSneakerDatabase);
+            
+            // Upload sneaker button
+            uploadSneakerBtn.addEventListener('click', uploadNewSneaker);
+            
+            // Refresh sneakers button
+            refreshSneakersBtn.addEventListener('click', function() {
+                renderSneakerDatabase();
+                renderAdminSneakerList();
+                showNotification('Sneaker database refreshed!', 'success');
+            });
+            
+            // Add color button
+            addColorBtn.addEventListener('click', addColorPicker);
+            
+            // Upload area click
+            uploadArea.addEventListener('click', () => imageUpload.click());
+            
+            // Image upload change
+            imageUpload.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    const fileName = this.files[0].name;
+                    uploadArea.innerHTML = `
+                        <i class="fas fa-check-circle" style="color: #4cc9f0;"></i>
+                        <h3>${fileName}</h3>
+                        <p>Ready to upload</p>
+                    `;
+                }
+            });
+            
+            // Reset form button
+            resetFormBtn.addEventListener('click', resetUploadForm);
+            
+            // Start matching button
+            startMatchingBtn.addEventListener('click', function() {
+                document.querySelector('#widget').scrollIntoView({ behavior: 'smooth' });
+                showNotification('Start by selecting a sneaker from the grid above!', 'success');
+            });
+            
+            // Navigation smooth scroll
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Update active nav link
+                    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId.startsWith('#')) {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+            
+            // Attach color picker listeners initially
+            attachColorPickerListeners();
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
